@@ -46,8 +46,8 @@ if (args.includes('--staged')) {
     .split('\n').filter(Boolean)
   // A theme or addon change can affect every deck, so check them all. Otherwise check
   // only decks with staged changes. Folders inside a deck that never render
-  // as slides don't count.
-  const ignored = (f) => f.includes('/demo-app/')
+  // as slides don't count, and neither do exported PDFs.
+  const ignored = (f) => f.includes('/demo-app/') || f.toLowerCase().endsWith('.pdf')
   const sharedPresentationChanged = files.some((f) => f.startsWith('themes/') || f.startsWith('addons/'))
   decks = sharedPresentationChanged ? allDecks : allDecks.filter((d) => files.some((f) => f.startsWith(`${deckDir(d)}/`) && !ignored(f)))
   if (!decks.length) {
