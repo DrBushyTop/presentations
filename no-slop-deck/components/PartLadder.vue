@@ -13,7 +13,7 @@ const o = computed(() => openers[props.gate])
 </script>
 
 <template>
-  <div class="pl" :class="{ out: step >= 1 }">
+  <div class="part-ladder" :class="{ out: step >= 1 }">
     <div class="steps">
       <section
         v-for="(r, i) in rungs" :key="r.t" class="rung"
@@ -39,7 +39,7 @@ const o = computed(() => openers[props.gate])
 </template>
 
 <style scoped>
-.pl {
+.part-ladder {
   height: 510px;
   display: grid;
   grid-template-rows: 1fr auto;
@@ -132,7 +132,7 @@ const o = computed(() => openers[props.gate])
   transition: opacity 600ms var(--ns-ease), transform 700ms var(--ns-ease);
 }
 
-.pl:not(.out) .trade {
+.part-ladder:not(.out) .trade {
   opacity: 0;
   transform: translateY(12px);
 }

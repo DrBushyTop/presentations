@@ -230,7 +230,7 @@ About 1 minute. This is the agenda. Keep it quick.
 
 ---
 layout: none
-checkpoint: "6:45"
+checkpoint: "8:50"
 ---
 
 <SectionGate :current="0" />
@@ -367,7 +367,7 @@ About 1 minute.
 
 ---
 layout: none
-checkpoint: "9:40"
+checkpoint: "13:25"
 ---
 
 <SectionGate :current="1" />
@@ -482,7 +482,7 @@ About 1 minute.
 
 ---
 layout: none
-checkpoint: "16:45"
+checkpoint: "22:20"
 ---
 
 <SectionGate :current="2" />
@@ -568,7 +568,7 @@ About 1.5 minutes.
 
 ---
 layout: none
-checkpoint: "19:30"
+checkpoint: "25:00"
 ---
 
 <SectionGate :current="3" />
@@ -796,7 +796,7 @@ About 1 minute.
 
 ---
 layout: none
-checkpoint: "29:45"
+checkpoint: "34:05"
 ---
 
 <SectionGate :current="4" />
@@ -1128,7 +1128,7 @@ About 2 minutes. The controls work. Change reviewers, rounds or the lens live if
 
 ---
 layout: none
-checkpoint: "35:45"
+checkpoint: "39:45"
 ---
 
 <SectionGate :current="5" />
@@ -1454,7 +1454,7 @@ Thirty seconds, keep it moving. Same company as the case study.
 
 ---
 part: Close
-checkpoint: "44:50"
+checkpoint: "49:30"
 class: ns
 clicks: 11
 ---
