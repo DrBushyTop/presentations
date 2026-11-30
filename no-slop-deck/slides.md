@@ -149,7 +149,7 @@ About 1.5 minutes.
 - That's how this fits with no slop. A 1,940-line PR with "LGTM" on it is slop with a human signature. An agent's merge backed by checks that can fail, a clip of it running and a rollout you can undo isn't.
 - Climbing without the evidence is the slop version. Call it vibe merging.
 - One thing doesn't go away on any level: you still click through it yourself. More on that in verify.
-- The middle levels stay faint for now. We fill them in at the end.
+- The middle levels stay faint for now. Each part lights the level it climbs, and the close puts them together.
 - Say: "To climb, start from where you're stuck today."
 - Source: https://www.youtube.com/watch?v=MN9dGgmLyso
 -->
@@ -215,11 +215,12 @@ transition: gate | gate-back
 <!--
 About 1 minute. This is the agenda. Keep it quick.
 
+- Say: "Six places the agent needs you today. In each one, the question is the same: should it?"
 
 [click] Three before any code: research, design, slice. Each part answers one question.
 
 [click] Two for every slice: verify and review, in a loop until the feature is done. One after merge: production.
-- Each part opens with where you're the bottleneck at that point, and what goes wrong if you just stop. The rest of the part is how to stop safely.
+- Each part opens with Poteto's question for that part: why does the agent need me here? Where the agent can climb, it lights that level on the ladder. Design asks which questions should still come to you.
 
 [click] Who carries each part. On the left, your steering has the most leverage. Changing what gets built costs a conversation before any code exists, and a wrong decision there is paid for in every later part. But it's manual: questions, decisions, the issue.
 - To the right, the agent produces code faster than anyone can read it. So you rely more and more on checks that run without you: tests, scripts, review agents, rollout gates.
@@ -269,22 +270,23 @@ About 1 minute. This is my current workflow, not a mandatory process.
 
 ---
 part: Research
-class: ns bottleneck
+class: ns opener
 clicks: 1
 ---
 
-# You fetch what's outside the repo
+# Why does the agent need me to fetch context?
 
-<HowItFails :gate="0" :step="$clicks" />
+<PartLadder :gate="0" :step="$clicks" />
 
 <!--
-About 30 seconds. Every part opens like this: the job you do by hand today, then what happens if you stop. It reads as two sentences: "Today, you …" and "If you stop, …".
+About 30 seconds. Every part that climbs opens like this: Poteto's question for the part, the level it climbs, then what the agent takes over and what you keep.
 
 - Say: "The agent reads the code fine. What it can't reach is everything outside it: telemetry, the platform's docs, what we found last time. So I go and get it, and paste it in."
+- On screen: level 4, the agent finds its own context. It isn't the next level up. Each part lights the level it climbs, and the close puts them in order.
 
-[click] If you stop, research stops where the code stops. Does the platform cap one message? The code can't say. So the question comes back to you, or the agent fills the gap with a guess. A few slides on, the agent answers that one itself.
+[click] The agent takes over the looking up, from real data and with a reference. Product choices still come to me.
+- The question this part chases: does the platform cap one message? The code can't say. A few slides on, the agent answers it itself.
 - From research.md in my repo: the limits it found in the code cap whole replies, not one message.
-- Say: "So how does the agent get there itself?"
 -->
 
 
@@ -379,21 +381,22 @@ Design, about 7 minutes.
 
 ---
 part: Design
-class: ns bottleneck
+class: ns opener
 clicks: 1
 ---
 
-# Only you know what was decided
+# Which questions should still come to you?
 
-<HowItFails :gate="1" :step="$clicks" />
+<QuestionSort :step="$clicks" />
 
 <!--
 About 30 seconds.
 
-- Say: "The agent asks a product question. I answer it in a chat, and that's the only place the answer lives. Every agent and every colleague has to come back to me."
+- On screen: questions an agent brought me, from this talk's examples. Mixed up, the way they arrive.
+- Say: "Today they all come to me. I answer in a chat, and that's the only place the answer lives. Every agent and every colleague has to come back to me."
 
-[click] If you stop answering, the agent decides for you. I once went through a day's merged PRs and made 11 decisions the code had already made. Each one was a follow-up PR.
-- One of them, from PR #364: "Owner decision (October 16 PR review, Q9)…"
+[click] Sorted. Facts have a place you can look them up, and the agent does that itself: the message cap from research, what the code reads today. Product choices are different. They should come to me, and that's the control I keep on every level of the ladder.
+- If nobody asks, the agent decides for you. I once went through a day's merged PRs and made 11 decisions the code had already made. Each one was a follow-up PR. One of them, from PR #364: "Owner decision (October 16 PR review, Q9)…"
 - Say: "So settle them before the code, and write them down."
 -->
 
@@ -492,25 +495,6 @@ Slice, about 6 minutes.
 
 ---
 part: Slice
-class: ns bottleneck
-clicks: 1
----
-
-# You see it working on day four
-
-<HowItFails :gate="2" :step="$clicks" />
-
-<!--
-About 30 seconds.
-
-- Say: "The agent says the feature is done. That's the first time I click it, and the first time anyone can say the idea is wrong."
-
-[click] If you stop, there's nothing to click until the end. Left to plan the order, the agent builds by layer: database, then API, then UI. Nothing works end to end until the last layer lands. In my repo, the agent's first plan for exploration sessions put the button a researcher actually presses in ticket three.
-- Say: "So put a thin working path in front of a person first."
--->
-
----
-part: Slice
 class: ns
 clicks: 2
 ---
@@ -523,7 +507,10 @@ clicks: 2
 About 2 minutes.
 
 - On screen: the same four days, twice. Rows are layers, columns are days. The eye marks a day when a person can see and check something working.
+- This part opens straight on the answer to its question: when can you click through it? Clicking through it yourself stays with you on every level of the ladder, even the top one.
+- Say: "Left alone, the agent says the feature is done, and that's the first time I click it. The first time anyone can say the idea is wrong."
 - The usual split is by layer: data first, then the API, then the UI. Nobody sees anything work until day four. That's when you find out a screen is wrong, or the whole idea is.
+- In my repo, the agent's first plan for exploration sessions put the button a researcher actually presses in ticket three.
 
 [click] Tracer bullets go the other way. A narrow path through every layer on day one. The data can be an in-memory fixture behind the same interface. The path is real, so a person can click it.
 
@@ -594,22 +581,22 @@ Verify, about 10 minutes.
 
 ---
 part: Verify
-class: ns bottleneck
+class: ns opener
 clicks: 1
 ---
 
-# You catch the agent's mistakes by hand
+# Why does the agent need me to find its mistakes?
 
-<HowItFails :gate="3" :step="$clicks" />
+<PartLadder :gate="3" :step="$clicks" />
 
 <!--
 About 30 seconds.
 
-- The agent says it's done and the tests pass. You're the first user: you open the app and paste the error back.
-- The other half of verify, holding the structure, opens on the next slide with Poteto's god files.
+- Say: "The agent says it's done and the tests pass. I'm the first user: I open the app and paste the error back. Once, 2,404 tests passed and the app didn't even start."
+- On screen: level 2, the first one Poteto climbed. He calls the verification skill the one that let them climb at all.
 
-[click] If you stop, nobody runs it: 2,404 tests pass, and the app doesn't even start.
-- Say: "So the repository holds the structure, and the agent runs the app."
+[click] The agent takes over running it: start the app, reproduce the bug, check the fix. I keep the rules the repo enforces, and I still click through it myself. Both are in this part.
+- Say: "The repository holds the structure first, then the agent runs the app."
 -->
 
 ---
@@ -823,21 +810,21 @@ Review, about 6.5 minutes.
 
 ---
 part: Review
-class: ns bottleneck
+class: ns opener
 clicks: 1
 ---
 
-# You relay every bot comment
+# Why does the agent need me to relay comments?
 
-<HowItFails :gate="4" :step="$clicks" />
+<PartLadder :gate="4" :step="$clicks" />
 
 <!--
 About 30 seconds.
 
 - Say: "A review bot says something is major. I copy it to the agent, and I decide whether it's real. At this volume, that's how a review turns into a rubber stamp."
+- On screen: level 3, the agent reviews each slice.
 
-[click] If you stop relaying, the agent obeys every bot and fixes a bug that isn't there. This finding is from a real PR in my repo you'll see later in this part, #1054: a model review said "Approve scrolls 196 px out of view." It doesn't. A blind fix would have changed a row that worked.
-- Say: "So the agent has to check a finding before it fixes it."
+[click] The agent takes over the review rounds and the triage. It checks a finding before it fixes it: you'll see one on a real PR that the agent disproved by running it. I keep the bar for a fix, when the loop stops, and the disagreements. They come to me.
 -->
 
 ---
@@ -1154,20 +1141,22 @@ Production, about 6 minutes.
 
 ---
 part: Production
-class: ns bottleneck
+class: ns opener
 clicks: 1
 ---
 
-# You read every line to protect production
+# Why does the agent need me to read every line?
 
-<HowItFails :gate="5" :step="$clicks" />
+<PartLadder :gate="5" :step="$clicks" />
 
 <!--
 About 30 seconds.
 
 - Say: "Reading every line is how most of us protect production. I read the diff and picture the traffic, the locks, the queues. Nothing else in the pipeline knows them."
+- On screen: the top level, the agent merges its own PRs.
 
-[click] If you stop reading with nothing in its place, it breaks under real traffic. Spotify's words, from their September 2026 post.
+[click] The agent can merge when the evidence holds. What I keep is everything around the merge: who watches it go live, what stops it, how far it can spread.
+- Stop reading with nothing in its place, and it breaks under real traffic. Spotify: "An automated dependency upgrade passed our checks, but still failed in production."
 - Say: "Some teams have already stopped reading every line. Here's what they put in its place."
 - Source: https://engineering.atspotify.com/2026/9/ai-changed-how-spotify-builds-what-we-learned-and-fixed-about-quality-at-higher-velocity
 -->
@@ -1244,7 +1233,7 @@ About 1 minute.
 - On screen: the two loops from the review part. Say: "Both of these end at merge. Users haven't touched the change yet."
 
 [click] A third loop, around them: the change ships behind a flag, people use it, and the signals and bug reports go back to the agent. Poteto's version: bug reports land in Slack, Linear or X, and agents subscribe to them, triage and reproduce, instead of him relaying them.
-- That's the bottleneck from the start of the part. Without this loop, you're the one watching production and passing it on.
+- That's the Slack wire from the bottleneck slide at the start. Without this loop, you're the one watching production and passing it on.
 
 [click] Honeycomb closes the loop: a miss in production becomes an update to repository instructions, skills or review rules. Same as the rules in verify, fed by production instead of review.
 - Honeycomb also spends some of the new capacity improving the tools themselves, like deployment notifications. They can't isolate one cause for their gains.
@@ -1607,7 +1596,7 @@ clicks: 3
 <!--
 About 2 minutes.
 
-- On screen: the ladder from the start, now with every level. Each level moves one job from you to the environment. Level 1 is where most of us start: you relay everything, which is the bottleneck slide.
+- On screen: the ladder from the start, now with every level. Each part lit one of them; here they are in order. Each level moves one job from you to the environment. Level 1 is where most of us start: you relay everything, which is the bottleneck slide.
 - Poteto's starting question for scaling: "How do I get to the point where my agent can merge its own code?" Work backwards from there.
 
 [click] Level 2: it runs and checks its own work, so you read the diff instead of testing it. Level 3: it reviews each slice with subagents, so you watch a clip and read only the risky slices.

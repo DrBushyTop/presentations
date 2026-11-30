@@ -25,7 +25,7 @@ const groups = [
 
 <template>
   <div class="ns-dark pm">
-    <h1>Six places it can go wrong</h1>
+    <h1>Six places the agent needs you</h1>
 
     <div class="map">
       <div

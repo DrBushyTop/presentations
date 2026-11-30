@@ -7,20 +7,14 @@
   full: 1 the next two levels · 2 the top two · 3 what never goes away, and where it stops
 -->
 <script setup lang="ts">
+import { rungs } from '../lib/ladder'
+
 const props = withDefaults(defineProps<{ step?: number, mode?: 'goal' | 'full' }>(), { step: 0, mode: 'full' })
 
 function on(i: number, g: number) {
   if (props.mode === 'goal') return i === 0 || (i === rungs.length - 1 && props.step >= 1)
   return props.step >= g
 }
-
-const rungs = [
-  { t: 'You relay everything', you: 'Copy and paste', g: 0 },
-  { t: 'The agent runs and checks its work', you: 'Read every line', g: 1 },
-  { t: 'The agent reviews each slice', you: 'Read the risky slices', g: 1 },
-  { t: 'The agent finds its own context', you: 'Answer product choices', g: 2 },
-  { t: 'The agent merges its own PRs', you: 'Fix the environment', g: 2 },
-]
 </script>
 
 <template>
