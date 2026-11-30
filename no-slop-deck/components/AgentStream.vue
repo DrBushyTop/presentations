@@ -156,7 +156,7 @@ onBeforeUnmount(stop)
   <div class="session" aria-hidden="true">
     <header>
       <span class="app">opencode</span>
-      <span class="ns-mono">build · agent/edit-invitations</span>
+      <span class="ns-mono">build · agent/edit-invites</span>
       <span class="state" :class="{ busy: running }">
         <i class="ns-mono">{{ running ? spinner : '●' }}</i>{{ running ? 'Working' : 'Idle' }}
       </span>

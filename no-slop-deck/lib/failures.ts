@@ -52,8 +52,8 @@ export const relays: Relay[] = [
   },
   // Review
   {
-    from: 'CodeRabbit',
-    ask: 'Potential issue, Major',
+    from: 'Opus review',
+    ask: '"Approve scrolls out of view."',
     you: 'You copy it to the agent, and judge if it\'s real',
     name: 'The agent obeys every bot',
     evidence: 'It fixes a bug that isn\'t there.',

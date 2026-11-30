@@ -8,7 +8,7 @@ export const decks = [
   { name: 'database-modernization', title: 'Modernizing databases', dir: 'database-modernization', port: 3030 },
   { name: 'agent-building-blocks', title: 'Skills, tools and agent boundaries', dir: 'agent-building-blocks', port: 3030 },
   { name: 'workshop-intro', title: 'App modernization lab', dir: 'workshop-intro', port: 3030 },
-  { name: 'no-slop', title: 'The no slop engineer', dir: 'no-slop-deck', port: 3131 },
+  { name: 'no-slop', title: 'The No-Slop Engineer', dir: 'no-slop-deck', port: 3131 },
   { name: 'hill-climb', title: 'Hill climbing a UI', dir: 'hill-climb', port: 3232 },
 ]
 

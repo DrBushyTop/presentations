@@ -5,7 +5,7 @@ addons:
   - slidev-addon-t3-annotate
   - slidev-addon-live
   - slidev-addon-clicker
-title: The no slop engineer
+title: The No-Slop Engineer
 duration: 60min
 rehearsal:
   targetMinutes: 60
@@ -22,18 +22,48 @@ aspectRatio: 16/9
 canvasWidth: 1280
 colorSchema: light
 download: true
-exportFilename: no-slop-engineer
+exportFilename: 'TH04_The_No-Slop_Engineer_Pasi Huuhka'
+# One-piece PDF export drops some slides' content; per slide renders them all.
+export:
+  perSlide: true
 fonts:
   provider: google
   sans: Inter
   mono: JetBrains Mono
   weights: '200,400,600,700,800'
 layout: none
+nobrand: true
+---
+
+<Espc kind="splash" />
+
+<!--
+ESPC's splash. Keep it up while the room fills. ESPC asks speakers not to edit, move or delete it.
+-->
+
+---
+layout: none
+nofooter: true
+---
+
+<Espc kind="title" />
+
+<!--
+About 30 seconds.
+
+- ESPC's title slide: their background, with my title, name and photo.
+- This talk is about how code I didn't type earns my trust: evidence of how it behaves, someone who can explain why it's built that way, and somewhere to look when it breaks. The trust has to be earned. It isn't a setting you turn on.
+- The introduction of me is the next slide. Don't repeat it here.
+-->
+
+---
+layout: none
+hide: true
 ---
 
 <div class="ns-cover">
   <div class="ns-cover-text">
-    <h1>The <span>no slop</span><br />engineer</h1>
+    <h1>The <span>No-Slop</span><br />Engineer</h1>
     <p class="sub">Earning trust in agent-written code</p>
     <p class="meta">Pasi Huuhka · Zure · ESPC 2026</p>
   </div>
@@ -159,13 +189,14 @@ clicks: 2
 <OwnRepo :step="$clicks" />
 
 <!--
-About 1.5 minutes. The project is new: refresh every number before the talk. Numbers as of 22 October 2026 (master at e0f2868), from the repo's harness report.
+About 1.5 minutes. The project is new: refresh every number before the talk. Numbers as of 20 November 2026 (master at f376f60), from GitHub, Git history and T3 Code's thread lists on both machines.
 
 - Say: "This is what it looks like when the wires go to the agent."
 - On screen: where the examples come from, my current project. A UX research tool. A researcher sets up a study with tasks. A participant tries a prototype app, and the session records the screen, their voice and a transcript. Researchers write findings from the replay, and coding agents use the same data through MCP.
-- The bug in the opening animation happened in this repo. The inspector's PR is a prop built on the same change.
+- The inspector's PR in the opening is a prop, built on a real change in this repo.
 
-[click] Agents build it, review it and merge it. Eleven days old: 288 merged PRs and 1,318 commits, from 1,103 agent threads on my MacBook and my home server. Branch protection requires zero human approvals.
+[click] Agents build it, review it and merge it. Forty days old: 770 merged PRs and 3,566 commits, from 2,544 agent threads on my MacBook and my home server. Branch protection requires zero human approvals.
+- Busiest day so far: 156 merged PRs on Friday 6 November, in Finland's time zone.
 
 [click] It runs on three rules. Humans steer: I decide what gets built, and the decisions are written into the issue before any code exists. Agents own delivery: one agent, one worktree, one PR, owned through merge, with a model from another provider reviewing. Code holds the line: tests, scripts and branch protection refuse a bad change, not prose.
 - I still use the app myself before anyone else does. My part is decisions and clicking through it, not approving PRs.
@@ -198,7 +229,7 @@ About 1 minute. This is the agenda. Keep it quick.
 
 ---
 layout: none
-checkpoint: "10:30"
+checkpoint: "6:45"
 ---
 
 <SectionGate :current="0" />
@@ -259,6 +290,7 @@ About 30 seconds. Every part opens like this: the job you do by hand today, then
 
 ---
 part: Research
+hide: true
 class: ns
 clicks: 3
 ---
@@ -284,6 +316,7 @@ About 1.5 minutes. This is how research runs in my OpenCode setup, which builds 
 
 ---
 part: Research
+hide: true
 class: ns
 ---
 
@@ -332,7 +365,7 @@ About 1 minute.
 
 ---
 layout: none
-checkpoint: "17:30"
+checkpoint: "9:40"
 ---
 
 <SectionGate :current="1" />
@@ -446,7 +479,7 @@ About 1 minute.
 
 ---
 layout: none
-checkpoint: "24:00"
+checkpoint: "16:45"
 ---
 
 <SectionGate :current="2" />
@@ -548,7 +581,7 @@ About 1.5 minutes.
 
 ---
 layout: none
-checkpoint: "27:30"
+checkpoint: "19:30"
 ---
 
 <SectionGate :current="3" />
@@ -776,7 +809,7 @@ About 1 minute.
 
 ---
 layout: none
-checkpoint: "39:30"
+checkpoint: "29:45"
 ---
 
 <SectionGate :current="4" />
@@ -803,7 +836,7 @@ About 30 seconds.
 
 - Say: "A review bot says something is major. I copy it to the agent, and I decide whether it's real. At this volume, that's how a review turns into a rubber stamp."
 
-[click] If you stop relaying, the agent obeys every bot and fixes a bug that isn't there. This finding is from a real PR you'll see later in this part, T3 Code #11354: CodeRabbit said "Selection won't move in inputs." It does. A blind fix would have changed code that worked.
+[click] If you stop relaying, the agent obeys every bot and fixes a bug that isn't there. This finding is from a real PR in my repo you'll see later in this part, #1054: a model review said "Approve scrolls 196 px out of view." It doesn't. A blind fix would have changed a row that worked.
 - Say: "So the agent has to check a finding before it fixes it."
 -->
 
@@ -970,6 +1003,7 @@ About 1 minute.
 - The slide starts empty. Say: "The local loop is done. The PR is where other eyes come in."
 
 [click] Reviewers from other model families. The model that wrote the code shares its own blind spots. Another family, or a provider's review bot, may catch what it missed. This picture is illustrative. I found no credible public data on overlap between providers, so measure your own.
+- The red dot: the bare transaction from the opening. The model that wrote it saw nothing wrong, because it shares the blind spot. The tests on SQLite didn't see it either.
 - The reviewers I use: GitHub Copilot code review, my own reviewer bot, and a different model family run locally.
 
 [click] The babysitter: a local agent run that watches the PR and reads comments and CI. Before it fixes a finding, it reproduces it, or replies why it doesn't hold. Then it fixes what's real, pushes, and waits. That's the relay job from the opener, handed to an agent, with your judgement written into the prompt. The next slide shows both outcomes on a real PR.
@@ -999,25 +1033,27 @@ Prepared walkthrough in T3 Code, about 3 minutes.
 ---
 part: Review
 class: ns
+clicks: 1
 transition: gate | gate-back
 ---
 
 # A real PR carries its own evidence
 
-<T3PrExamples />
+<PrEvidence :step="$clicks" />
 
 <!--
-About 1 minute. A merged PR with playable recordings and real review-bot findings. The PR number, video buttons and thread links open the original sources in a new tab.
+About 1 minute. A merged PR from my repo, with the evidence it carried. Everything is in the deck, so nothing opens GitHub.
 
-- On screen, left: a PR from T3 Code, the tool I run my agents in, merged 12 September 2026. Pressing Enter in the browser preview sent the human's unfinished draft. Play the 10-second before clip, then the 14-second after clip. The draft diagram is an illustration; the clips show the actual app. The PR credits GPT-6-Astra in Codex and reports 105 focused tests. Native macOS remained unverified.
-- Right: two bot findings on the same PR, and how each ended. The CodeRabbit one is the finding from the start of the review part.
-- Macroscope, high: pasting HTML into the preview could run a script. The agent reproduced it in the real app before fixing it, then pasted the same clipboard again: the formatting stayed and nothing ran. https://github.com/pingdotgg/t3code/pull/11354#discussion_r3994847850
-- CodeRabbit, major: it assumed text selection wouldn't move in input fields. The agent checked in the app's own Electron runtime that it does, and CodeRabbit withdrew the finding. https://github.com/pingdotgg/t3code/pull/11354#discussion_r3994836449
-- Say: "Neither finding was settled by arguing. One was reproduced, the other was disproved by running it."
-- This shows agent development, verification and review responses. It doesn't show the configuration or budget of an unattended babysitter.
+- On screen: PR #1054, merged 6 November 2026, from the UI climb in the close. A finding's title did two things: a click opened the row, Enter opened the Reader. The image and its two pins are the PR's own.
+- Bottom left: a review finding that wasn't real. The Opus review said Approve scrolls 196 px out of view. The agent couldn't reproduce it: Approve stayed at 70 px at 1280×800, at 1280×600, and with every observation opened. Its screenshot of that moment was blank. So instead of changing the row, it added a real-browser layout test that pins it. This is the finding from the start of the review part.
+- Bottom right: a real bug the agent found on its own run in the browser. Esc closed the Filters panel and left the Reader on the same press. The fix came with a test that failed first and then passed.
+- Neither finding was settled by arguing. One was disproved by running it, the other reproduced and then fixed.
+
+[click] The PR's own 14-second recording: chevron, title, J, Esc, then J, Enter and Esc from the keyboard. It plays from the start, muted.
+- The recording and screenshots came from headless Playwright, run by the agent. The before image came from an instance running the base branch.
 
 Sources:
-- https://github.com/pingdotgg/t3code/pull/11354
+- PR #1054 in DrBushyTop/testing-harness. The repo is private, so only open it from my signed-in browser.
 -->
 
 ---
@@ -1105,7 +1141,7 @@ About 2 minutes. The controls work. Change reviewers, rounds or the lens live if
 
 ---
 layout: none
-checkpoint: "46:00"
+checkpoint: "35:45"
 ---
 
 <SectionGate :current="5" />
@@ -1429,7 +1465,7 @@ Thirty seconds, keep it moving. Same company as the case study.
 
 ---
 part: Close
-checkpoint: "52:00"
+checkpoint: "44:50"
 class: ns
 clicks: 11
 ---
@@ -1473,7 +1509,7 @@ About 3 minutes.
 ---
 part: Close
 class: ns
-clicks: 3
+clicks: 4
 ---
 
 # Rules were added as problems showed up
@@ -1483,20 +1519,53 @@ clicks: 3
 <!--
 About 1 minute.
 
-- On screen: commits per day in my repo's first twelve days. None of the rules in this talk were planned up front.
+- On screen: commits per day in my repo, from its first commit on 11 October to 6 November. None of the rules in this talk were planned up front.
+- The tall bar on the 26th: 552 commits in 107 PRs, my most commits in one day. The last bar, 6 November, is the UI climb and the test-suite climb from the end of the talk. Most of it made the test suite hold under load once two CI runs shared my MacBook, plus fixes for the order things lock in.
 - 11 to 13 October: the start. Feature slices, CONTEXT.md required, browser evidence in every PR. Most rules were still prose, in a 13.7 KB AGENTS.md.
 
 [click] 14 to 16 October: the checks arrived. The 14th was the hardening day: scripts/check and the pre-commit hook, AGENTS.md cut to a 7.3 KB map, the verify skill, local CI and the PR template. The 15th: review by another provider's model, CI once per PR, a visual check by implementer and reviewer, API parity enforced. The 16th: the owner decisions ledger, squashed migrations, Linux CI.
 - Each rule arrived when a problem showed up: parallel agents sharing an instance, merged migration snapshots, green tests on features that didn't work.
 
 [click] 17 to 19 October: tickets and reviews. Every issue gets a size, and a Medium is questioned when work starts. Tickets are vertical slices. Review depth follows the ticket. And a cleanup command, after orphaned databases filled SQL Server.
-- After the 16th the checks barely changed. The work moved to how tickets are written and how deep reviews go.
+- After the 16th most of the work moved to how tickets are written and how deep reviews go. The checks still grow when a problem repeats.
+
+[click] Two later days, same pattern. The 26th: the test suite stopped holding up once two CI runs shared my MacBook. That day added a load-safe test rule, a pool of pre-migrated SQL test databases, and the transaction rule now covers the capture code too. The 6th: the test-suite climb you'll see next. It left rules behind as well: every test writes down what it costs, fresh databases are enforced, one shared host per test class, and a nightly test run on Linux.
+- Between those, the days are mostly feature work. Rules arrive with problems, not on a schedule.
 
 [click] And regularly: keep improving the checks and the skills from real data, not hunches. An agent reads the past week's sessions for where agents failed, what I had to correct and what slipped through, and proposes a new check or a skill fix for each repeat.
 - My repo has this as a skill, but it isn't scheduled yet. maintain-verify is the same idea for the verify skill: it drives every feature live and fixes the map where it drifted.
 - A larger team needs more than one agent reading transcripts: sessions from many people, collected in one place, with failures grouped and tracked over time.
-- Add a check when a mistake repeats or escapes. The next slide is what's still missing.
-- Counts and dates are from the repo's harness report, 22 October 2026.
+- Add a check when a mistake repeats or escapes. Checks stop new slop; the next slide removes what's already in.
+- Counts and dates checked against Git history, 20 November 2026, master at f376f60, by author date.
+-->
+
+---
+part: Close
+class: ns
+clicks: 2
+---
+
+# Hill climb against a score a program keeps
+
+<HillClimb :step="$clicks" />
+
+<!--
+About 2 minutes.
+
+- On screen: hill climbing, a loop for removing slop after the fact. An agent makes one change, a program scores the result, and the change stays only if the score went up. Then again. Karpathy's autoresearch runs experiments this way.
+- Left to right. The score: a number a program measures. Floors: what must not get worse while you climb. The change: one idea per PR. Keep or undo.
+- The examples are my repo's API tests, 5 to 6 November. Agents had written about 3,400 test cases in three weeks, many of them the same check twice. The prompt: "Get our CI script to run under 2 minutes via hill climbing."
+- The score was CPU seconds of a whole-project, shuffled run, compared in pairs. Wall time moved with whatever else the machine was running, so it couldn't be the score.
+- The floors: every test passes in shuffled order, mutation checks on merged cases, and a review that put back assertions the trimming had lost.
+- Most of the saving came from sharing: one test host per class, restored for each test, and shared SQL leases. Then duplicates, merged or dropped. A RAM disk and turning off isolation were measured and undone. That's the loop doing its job.
+
+[click] One day, 8 merged PRs. CPU time 868 to 443 seconds, 49% less. The uncached CI run went from 4m 18s to 2m 32s, so it didn't reach the 2-minute goal. 3,396 to 3,191 cases, 0 failed, 6 skipped.
+- Don't quote wall time: a whole-project run went from 427 to 194 seconds, but under different machine load.
+
+[click] Why a program keeps the score. I also ran this on my UI, 22 rounds, with Opus 5.5 and GPT-6.1 Sol as judges. Until round 19 the judges could open their earlier reports, and the score read 9.1. Judged blind, it fell to 8.6 and stayed flat. Blind against the old master the design did get better, but a model's score is still the agent's word.
+- And a score loop rewards adding: the UI run added +17,344 and −4,028 lines, although the brief said to prefer removing things.
+- Slop is mostly measurable: duplicate tests, slow tests, dead code, file sizes. Point the climb at those.
+- Sources: m4 thread "Get CI Under Two Minutes" (5 November 2026), PRs #1141, #1145, #1146, #1155, #1159, #1161, #1162, #1163 in DrBushyTop/testing-harness. PR #1163 has the timing table. The UI run: the hill-climb deck in this repo (rounds.json, the blind test in round 23, the diff stats).
 -->
 
 ---
@@ -1592,6 +1661,7 @@ About 1.5 minutes.
 
 ---
 layout: none
+hide: true
 ---
 
 <div class="ns-dark ns-thanks">
@@ -1609,12 +1679,9 @@ layout: none
 </div>
 
 <!--
-Questions, then done.
+Hidden for now: questions are taken on ESPC's rating slide, at the end.
 
-- Point at the QR code before taking questions: "Feedback helps, especially the critical kind."
 - The QR box is a placeholder. Put the code's image in the .qr figure.
-- If the room is quiet, use the line under my name: what would convince you a change is safe?
-- The sources slide follows as backup.
 -->
 
 ---
@@ -1635,5 +1702,20 @@ class: ns
 </div>
 
 <!--
-Backup slide. Full links are in the speaker notes of each slide and in the source notebook.
+Backup slide: skip past it to ESPC's rating slide, which stays last. Full links are in the speaker notes of each slide and in the source notebook.
+-->
+
+---
+layout: none
+nofooter: true
+---
+
+<Espc kind="rate" />
+
+<!--
+Questions, then done. ESPC's rating slide: they ask speakers not to edit, move or delete it.
+
+- Point at the slide before taking questions: "Feedback helps, especially the critical kind."
+- If the room is quiet: what would convince you a change is safe?
+- The sources slide is just before this one, as backup.
 -->

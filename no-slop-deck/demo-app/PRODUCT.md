@@ -10,7 +10,7 @@ web
 
 Two audiences.
 
-1. Pasi Huuhka, running his research, design, structure and implementation agents against this codebase while preparing and giving "The no slop engineer" talk (ESPC 2026). The agents read the code; Pasi reads their artifacts.
+1. Pasi Huuhka, running his research, design, structure and implementation agents against this codebase while preparing and giving "The No-Slop Engineer" talk (ESPC 2026). The agents read the code; Pasi reads their artifacts.
 2. Conference attendees, who see the UI only in brief glimpses: a screenshot on a slide or a few seconds of a live run. They need to grasp in one look whose tasks are on screen and which team they belong to.
 
 Inside the fiction, the users are members of two small teams checking their team's task list.

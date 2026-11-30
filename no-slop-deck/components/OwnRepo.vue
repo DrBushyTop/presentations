@@ -1,9 +1,9 @@
 <!--
   My own project, where the talk's examples come from. First what the product
   does, so the room knows the words the examples use: study, task,
-  prototype, session, replay, finding. Then the numbers, from the repo's
-  harness report as of 22 Oct 2026 (master at e0f2868); refresh them before
-  the talk. Then the three rules it runs on.
+  prototype, session, replay, finding. Then the numbers, from GitHub, Git
+  history and T3 Code on both machines as of 20 Nov 2026 (master at
+  f376f60); refresh them before the talk. Then the three rules it runs on.
   0 the product · 1 the numbers · 2 how it's built
 -->
 <script setup lang="ts">
@@ -19,9 +19,9 @@ const tasks = ['Sign up', 'Find the report', 'Share it']
 const wave = [5, 9, 14, 8, 16, 11, 6, 12, 15, 7, 10, 4, 13, 9, 6]
 
 const stats = [
-  { n: '11', t: 'days old' },
-  { n: '288', t: 'merged PRs' },
-  { n: '1,103', t: 'agent threads' },
+  { n: '40', t: 'days old' },
+  { n: '770', t: 'merged PRs' },
+  { n: '2,544', t: 'agent threads' },
   { n: '0', t: 'approvals required', key: true },
 ]
 

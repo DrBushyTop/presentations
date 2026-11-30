@@ -246,7 +246,7 @@ watch(active, (on) => { if (on) setTimeout(measure, 700) })
         <h3>Pull request <span>#482</span></h3>
         <div class="pr-title">Edit invitations</div>
         <div class="frame">
-          <div class="row"><b class="chip">Branch</b><span>agent/edit-invitations</span></div>
+          <div class="row"><b class="chip">Branch</b><span>agent/edit-invites</span></div>
           <div class="row"><b class="chip">Diff</b><span>+3,912 −211</span></div>
           <div class="row"><b class="chip">Files</b><span>47</span></div>
           <div class="row"><b class="chip">Tests</b><span>+0</span></div>

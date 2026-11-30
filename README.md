@@ -10,7 +10,7 @@ This repository contains reusable Slidev themes and individual presentations.
   a six-slide companion on configuration, reusable skills, context and subagents.
 - `workshop-intro/` contains an eight-slide, ten-minute **App modernization lab**
   introduction, including setup and lab troubleshooting tips.
-- `no-slop-deck/` contains **The no slop engineer**, a 60-minute ESPC talk.
+- `no-slop-deck/` contains **The No-Slop Engineer**, a 60-minute ESPC talk.
 - `hill-climb/` contains **Hill climbing a UI**, a 30 to 45-minute internal talk with Motion animations. Its game sound clips are gitignored; `npm run sounds:hill-climb` fetches them.
   Each slide builds with clicks. Components take a `step` prop set from
   `$clicks` instead of using `v-click`. The export lab and review budget

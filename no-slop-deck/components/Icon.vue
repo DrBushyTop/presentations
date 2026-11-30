@@ -1,6 +1,6 @@
 <!-- One stroke weight, drawn in SVG. No glyphs or emoji stand in for icons. -->
 <script setup lang="ts">
-defineProps<{ name: 'check' | 'x' | 'dot' | 'clock' | 'alert' | 'arrow' | 'play' | 'branch' | 'bot' | 'user' | 'eye' | 'file' | 'search' | 'globe' | 'db' | 'ticket' | 'lock' }>()
+defineProps<{ name: 'check' | 'x' | 'dot' | 'clock' | 'alert' | 'arrow' | 'play' | 'branch' | 'bot' | 'user' | 'eye' | 'file' | 'search' | 'globe' | 'db' | 'ticket' | 'lock' | 'repeat' }>()
 </script>
 
 <template>
@@ -21,6 +21,7 @@ defineProps<{ name: 'check' | 'x' | 'dot' | 'clock' | 'alert' | 'arrow' | 'play'
     <g v-else-if="name === 'db'"><ellipse cx="12" cy="6" rx="7" ry="2.5" /><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5" /></g>
     <g v-else-if="name === 'ticket'"><path d="M3.5 7.5h17v3a1.5 1.5 0 0 0 0 3v3h-17v-3a1.5 1.5 0 0 0 0-3z" /><path d="M14 7.5v9" stroke-dasharray="1.5 2" /></g>
     <g v-else-if="name === 'lock'"><rect x="5" y="11" width="14" height="9.5" rx="1.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></g>
+    <g v-else-if="name === 'repeat'"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" /><path d="M19.5 4v4h-4" /></g>
     <g v-else-if="name === 'user'"><circle cx="12" cy="8" r="3.6" /><path d="M5 20c1-4 4-6 7-6s6 2 7 6" /></g>
   </svg>
 </template>

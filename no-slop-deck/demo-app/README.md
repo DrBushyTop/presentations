@@ -1,6 +1,6 @@
 # Docket demo app
 
-A small team task list used as the starting codebase for "The no slop engineer" talk. Two demo accounts each see only their own team's tasks.
+A small team task list used as the starting codebase for "The No-Slop Engineer" talk. Two demo accounts each see only their own team's tasks.
 
 CSV export is deliberately missing. It is the change the talk demonstrates.
 

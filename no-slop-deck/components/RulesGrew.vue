@@ -1,36 +1,58 @@
 <!--
-  How my repo's rules grew: commits per day for its first twelve days, from
-  the repo's harness report (22 Oct 2026). The checks arrived in a burst on
-  14 to 16 October; after that, the work moved to tickets and review depth.
+  How my repo's rules grew: commits per day from its first commit on 11 Oct
+  to 6 Nov 2026, by author date, from Git history (master at f376f60).
+  The checks arrived in a burst on 14 to 16 October; after that, the work
+  moved to tickets and review depth. The notes sit in four even columns under
+  the chart, because the 27 day columns are too narrow for them.
+  Later bursts still left rules behind: on 26 Oct the suite failing under
+  load (load-safe test rule, pooled SQL databases), on 6 Nov the test-suite
+  climb (test costs written down, fresh databases enforced).
   0 the chart and the first days · 1 the checks arrive · 2 tickets and review ·
-  3 regularly: improve the checks and skills from real sessions
+  3 later problems, later rules · 4 regularly: improve from real sessions
 -->
 <script setup lang="ts">
 withDefaults(defineProps<{ step?: number }>(), { step: 99 })
 
-const days = [34, 59, 11, 171, 330, 330, 9, 29, 231, 20, 43, 51].map((n, i) => ({ d: 11 + i, n }))
-const max = 330
+const oct = [34, 59, 11, 171, 330, 330, 9, 29, 231, 20, 43, 121, 7, 0, 84, 552, 22, 0, 3, 196, 69]
+const nov = [0, 0, 155, 66, 232, 324]
+const days = [...oct.map((n, i) => ({ d: 11 + i, n, nov: false })), ...nov.map((n, i) => ({ d: 1 + i, n, nov: true }))]
+const max = Math.max(...days.map(x => x.n))
 
-// Which click lights a day: 14-16 Oct on the first, 17-19 Oct on the second.
-const at = (d: number) => (d >= 14 && d <= 16 ? 1 : d >= 17 && d <= 19 ? 2 : 0)
-function tone(d: number, step: number) {
-  const a = at(d)
+type Day = { d: number, nov: boolean }
+
+// Which click lights a day: 14-16 Oct on the first, 17-19 Oct on the second,
+// and the two later days that left rules behind on the third.
+function at(x: Day) {
+  if (x.nov) return x.d === 6 ? 3 : 0
+  if (x.d === 26) return 3
+  return x.d >= 14 && x.d <= 16 ? 1 : x.d >= 17 && x.d <= 19 ? 2 : 0
+}
+function tone(x: Day, step: number) {
+  const a = at(x)
   if (!a || step < a) return 'idle'
-  return a === Math.min(step, 2) ? 'now' : 'past'
+  return a === Math.min(step, 3) ? 'now' : 'past'
 }
 
+// The rule each later day left behind, shown above its bar.
+const tag = (x: Day) => (x.nov ? (x.d === 6 ? 'Test costs, fresh DBs' : '') : x.d === 26 ? 'Load-safe tests' : '')
+
 const notes = [
-  { from: 0, at: 0, when: '11–13 Oct', h: 'Start', p: 'Feature slices, CONTEXT.md, browser evidence in every PR' },
-  { from: 3, at: 1, when: '14–16 Oct', h: 'The checks', p: 'A pre-commit hook, local CI, AGENTS.md cut to a map, a second model reviewing' },
-  { from: 6, at: 2, when: '17–19 Oct', h: 'Tickets and reviews', p: 'Every issue gets a size. Review depth follows it.' },
+  { at: 0, when: '11–13 Oct', h: 'Start', p: 'Feature slices, CONTEXT.md, browser evidence in every PR' },
+  { at: 1, when: '14–16 Oct', h: 'The checks', p: 'A pre-commit hook, local CI, AGENTS.md cut to a map, a second model reviewing' },
+  { at: 2, when: '17–19 Oct', h: 'Tickets and reviews', p: 'Every issue gets a size. Review depth follows it.' },
 ]
 </script>
 
 <template>
   <div class="rg">
     <div class="chart">
-      <span class="axis">Commits per day, October</span>
-      <div v-for="(x, i) in days" :key="x.d" class="day" :class="'t-' + tone(x.d, step)" :style="{ '--h': x.n / max, '--i': i }">
+      <span class="axis">Commits per day, 11 October to 6 November</span>
+      <div
+        v-for="(x, i) in days" :key="(x.nov ? 'n' : 'o') + x.d"
+        class="day" :class="['t-' + tone(x, step), { month: x.nov && x.d === 1 }]"
+        :style="{ '--h': x.n / max, '--i': i }"
+      >
+        <span v-if="tag(x)" class="tag" :class="{ on: step >= 3, end: x.nov }">{{ tag(x) }}</span>
         <span class="n ns-mono">{{ x.n }}</span>
         <i class="bar" />
         <span class="d ns-mono">{{ x.d }}</span>
@@ -41,13 +63,12 @@ const notes = [
       <div
         v-for="c in notes" :key="c.when"
         class="note" :class="{ on: step >= c.at, now: step === c.at && c.at > 0 }"
-        :style="{ gridColumn: `${c.from + 1} / span 3` }"
       >
         <span class="when ns-mono">{{ c.when }}</span>
         <b>{{ c.h }}</b>
         <p>{{ c.p }}</p>
       </div>
-      <div class="take" :class="{ on: step >= 3 }">
+      <div class="take" :class="{ on: step >= 4 }">
         <span class="when ns-mono">Regularly</span>
         <b>Improve from real data</b>
         <p>Agents read past sessions and propose new checks and skill fixes.</p>
@@ -69,8 +90,8 @@ const notes = [
 .chart {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(27, minmax(0, 1fr));
+  gap: 6px;
   min-height: 0;
   padding-top: 8px;
   border-bottom: 2px solid var(--z-ink);
@@ -96,7 +117,7 @@ const notes = [
 
 .bar {
   width: 100%;
-  height: calc(var(--h) * 240px);
+  height: calc(var(--h) * 204px);
   min-height: 4px;
   background: #d3d8da;
   transition: background-color 600ms var(--ns-ease);
@@ -104,7 +125,7 @@ const notes = [
 }
 
 .n {
-  font-size: 17px;
+  font-size: 14px;
   color: var(--z-grey-600);
   transition: color 600ms var(--ns-ease);
 }
@@ -112,8 +133,22 @@ const notes = [
 /* The day sits under the axis line. */
 .d {
   position: absolute;
-  bottom: -32px;
-  font-size: 17px;
+  bottom: -30px;
+  font-size: 15px;
+  color: var(--z-grey-600);
+}
+
+/* November starts here: a dashed rule and the month name. */
+.month::before {
+  content: 'Nov';
+  position: absolute;
+  left: -4px;
+  top: 0;
+  bottom: 0;
+  padding-left: 6px;
+  border-left: 2px dashed #b0b0ad;
+  font-size: 15px;
+  font-weight: 700;
   color: var(--z-grey-600);
 }
 
@@ -121,12 +156,33 @@ const notes = [
 .t-past .bar { background: #93c9d1; }
 .t-now .n { color: var(--ns-teal); font-weight: 700; }
 
+/* A later rule, named above its bar. The last bar's tag ends at the edge. */
+.tag {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--h) * 204px + 30px);
+  transform: translateX(-50%);
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ns-teal);
+  transition: opacity 500ms var(--ns-ease) 300ms;
+}
+
+.tag.end {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+.tag:not(.on) { opacity: 0; }
+
 /* ---------- Notes under the bars ---------- */
 
 .notes {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
   margin-top: 30px;
   min-height: 132px;
 }
@@ -167,7 +223,6 @@ const notes = [
 }
 
 .take {
-  grid-column: 10 / span 3;
   display: flex;
   flex-direction: column;
   justify-content: center;

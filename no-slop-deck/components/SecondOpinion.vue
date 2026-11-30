@@ -1,7 +1,8 @@
 <!--
   The PR buys a second opinion, and a babysitter can work the feedback.
   1 reviewers from other model families · 2 the babysitter · 3 how it goes wrong
-  The finding positions are illustrative, not measured.
+  The finding positions are illustrative, not measured. The red one is the
+  bare transaction from the opening: the model that wrote it didn't see it.
 -->
 <script setup lang="ts">
 withDefaults(defineProps<{ step?: number }>(), { step: 0 })
@@ -24,7 +25,7 @@ const risks = ['Reviewers undo each other', 'CI result from an older commit', 'C
       <div v-for="(l, li) in lanes" :key="l.name" class="lane" :style="{ '--l': li }">
         <div class="track">
           <span v-for="(f, fi) in l.f" :key="fi" class="dot" :class="f.kind" :style="{ top: f.y * 100 + '%', '--d': fi }" />
-          <span v-if="l.f.some(f => f.kind === 'leak')" class="leak-label" :style="{ top: '66%' }">the tenant leak</span>
+          <span v-if="l.f.some(f => f.kind === 'leak')" class="leak-label" :style="{ top: '66%' }">the bare transaction</span>
         </div>
         <div class="name">{{ l.name }}</div>
       </div>
@@ -117,6 +118,9 @@ const risks = ['Reviewers undo each other', 'CI result from an older commit', 'C
   font-weight: 700;
   color: var(--ns-red);
   white-space: nowrap;
+  z-index: 1;
+  padding-right: 4px;
+  background: #fff;
   transition: opacity 500ms var(--ns-ease) 700ms;
 }
 
