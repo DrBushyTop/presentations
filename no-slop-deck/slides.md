@@ -1003,7 +1003,6 @@ Prepared walkthrough in T3 Code, about 3 minutes.
 part: Review
 class: ns
 clicks: 1
-transition: gate | gate-back
 ---
 
 # A real PR carries its own evidence
@@ -1109,8 +1108,43 @@ About 2 minutes. The controls work. Change reviewers, rounds or the lens live if
 -->
 
 ---
+part: Review
+class: ns
+clicks: 4
+transition: gate | gate-back
+---
+
+# Some teams already skip reading every line
+
+<AutomationDial :step="$clicks" />
+
+<!--
+About 2 minutes. Give this a fair hearing.
+
+- Say: "With evidence like that in the PR, how much do you still need to read? Some teams have already stopped reading every line."
+- On screen: a line from "people read every line" on the left to "machines approve some changes" on the right. Teams appear on it as I go.
+
+[click] People still approve every change. Dillon reads every line. Honeycomb's team reviews plans for bigger tickets and reads less of the code, but it auto-approves 0% of PRs on purpose. Uber keeps people in review and tests its review bots against past PRs with known bugs.
+
+[click] Machines approve some changes. Intercom auto-approves over 19% of PRs, but only narrow ones, anyone can ask for a human, and the engineer who ships stays accountable. Spotify goes further for one class of change: its Fleet Management auto-merges most bot-made fleet changes, like dependency upgrades, after checks, with no approval. Its merged changes doubled, and it's watching PR size creep up.
+- OpenAI's harness team made human review optional: "Humans may review pull requests, but aren't required to." They still understand the system, just not line by line. They own the rules: a fixed layer model, custom lints and structural tests, and plans and decision logs checked into the repo. Their words: "Human taste is captured once, then enforced continuously on every line of code." They also spent a fifth of their week cleaning up slop until they automated that too.
+- Be fair to OpenAI's tradeoff: they also run "minimal blocking merge gates" and rerun flaky tests instead of blocking, because "corrections are cheap, and waiting is expensive." They add: "This would be irresponsible in a low-throughput environment."
+
+[click] One team moved the other way. HumanLayer, whose research and planning workflow I borrowed earlier, went lights-off in July 2025: "Just read the specs and the tickets, background agents for all the small/medium stuff." Months later they were digging into "the codebase you stopped reading three months ago", and by November one co-founder spent two weeks rewriting by hand. Dex Horthy's 2026 AI Engineer keynote, "Why software factories fail", puts code review back: "For now, the judge is you." They kept the planning; plans now cut the review, they don't replace it.
+- Dex's speed claim: you can "move 2-3x faster, safely" instead of chasing 10 to 100 times.
+- My view: reading all the code gives the best quality I've seen. It's also the slowest option. As models get better, their code gets easier to trust, so more changes can move to the right. Pick where on this line each change sits, don't default to one end.
+
+[click] The common thread: the less you read, the cheaper a bad merge has to be. These go hand in hand. Automating review means some mistakes get through, so every team on the right made a mistake cheap: small changes, flags, fast rollback, someone watching. And a change that's cheap to undo is also one you can review less. Making it cheap is the production part.
+- Numbers as of each post: Intercom April 2026, Spotify September 2026.
+- Sources: https://www.honeycomb.io/blog/30-70-prs-day-how-we-managed-not-wreck-systems https://www.uber.com/gb/en/blog/efficient-software-factory/ https://www.intercom.com/blog/ai-is-approving-our-pull-requests-heres-how-we-made-it-safe/ https://openai.com/index/harness-engineering/ https://engineering.atspotify.com/2026/9/ai-changed-how-spotify-builds-what-we-learned-and-fixed-about-quality-at-higher-velocity
+- HumanLayer sources: essay version of the keynote https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md (keynote video https://www.youtube.com/watch?v=Ib5GBkD555M, July 2026), the "2-3x faster, safely" post https://x.com/dexhorthy/status/2081058573556306030 and HumanLayer's own summary: "read the code, seek leverage, and break skills into workflows" https://www.humanlayer.dev/blog/humanlayer-resources
+- The quotes come from the essay and the post, not a checked video transcript.
+- These are company reports, not controlled comparisons.
+-->
+
+---
 layout: none
-checkpoint: "39:45"
+checkpoint: "41:45"
 ---
 
 <SectionGate :current="5" />
@@ -1139,41 +1173,8 @@ About 30 seconds.
 
 [click] The agent can merge when the evidence holds. What I keep is everything around the merge: who watches it go live, what stops it, how far it can spread.
 - Stop reading with nothing in its place, and it breaks under real traffic. Spotify: "An automated dependency upgrade passed our checks, but still failed in production."
-- Say: "Some teams have already stopped reading every line. Here's what they put in its place."
+- Say: "So what replaces reading? A loop that follows the change past merge."
 - Source: https://engineering.atspotify.com/2026/9/ai-changed-how-spotify-builds-what-we-learned-and-fixed-about-quality-at-higher-velocity
--->
-
----
-part: Production
-class: ns
-clicks: 4
----
-
-# Some teams already skip reading every line
-
-<AutomationDial :step="$clicks" />
-
-<!--
-About 2 minutes. Give this a fair hearing.
-
-- On screen: a line from "people read every line" on the left to "machines approve some changes" on the right. Teams appear on it as I go.
-
-[click] People still approve every change. Dillon reads every line. Honeycomb's team reviews plans for bigger tickets and reads less of the code, but it auto-approves 0% of PRs on purpose. Uber keeps people in review and tests its review bots against past PRs with known bugs.
-
-[click] Machines approve some changes. Intercom auto-approves over 19% of PRs, but only narrow ones, anyone can ask for a human, and the engineer who ships stays accountable. Spotify goes further for one class of change: its Fleet Management auto-merges most bot-made fleet changes, like dependency upgrades, after checks, with no approval. Its merged changes doubled, and it's watching PR size creep up.
-- OpenAI's harness team made human review optional: "Humans may review pull requests, but aren't required to." They still understand the system, just not line by line. They own the rules: a fixed layer model, custom lints and structural tests, and plans and decision logs checked into the repo. Their words: "Human taste is captured once, then enforced continuously on every line of code." They also spent a fifth of their week cleaning up slop until they automated that too.
-- Be fair to OpenAI's tradeoff: they also run "minimal blocking merge gates" and rerun flaky tests instead of blocking, because "corrections are cheap, and waiting is expensive." They add: "This would be irresponsible in a low-throughput environment."
-
-[click] One team moved the other way. HumanLayer, whose research and planning workflow I borrowed earlier, went lights-off in July 2025: "Just read the specs and the tickets, background agents for all the small/medium stuff." Months later they were digging into "the codebase you stopped reading three months ago", and by November one co-founder spent two weeks rewriting by hand. Dex Horthy's 2026 AI Engineer keynote, "Why software factories fail", puts code review back: "For now, the judge is you." They kept the planning; plans now cut the review, they don't replace it.
-- Dex's speed claim: you can "move 2-3x faster, safely" instead of chasing 10 to 100 times.
-- My view: reading all the code gives the best quality I've seen. It's also the slowest option. As models get better, their code gets easier to trust, so more changes can move to the right. Pick where on this line each change sits, don't default to one end.
-
-[click] The common thread: the less you read, the cheaper a bad merge has to be. These go hand in hand. Automating review means some mistakes get through, so every team on the right made a mistake cheap: small changes, flags, fast rollback, someone watching. And a change that's cheap to undo is also one you can review less. The next slides are how.
-- Numbers as of each post: Intercom April 2026, Spotify September 2026.
-- Sources: https://www.honeycomb.io/blog/30-70-prs-day-how-we-managed-not-wreck-systems https://www.uber.com/gb/en/blog/efficient-software-factory/ https://www.intercom.com/blog/ai-is-approving-our-pull-requests-heres-how-we-made-it-safe/ https://openai.com/index/harness-engineering/ https://engineering.atspotify.com/2026/9/ai-changed-how-spotify-builds-what-we-learned-and-fixed-about-quality-at-higher-velocity
-- HumanLayer sources: essay version of the keynote https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md (keynote video https://www.youtube.com/watch?v=Ib5GBkD555M, July 2026), the "2-3x faster, safely" post https://x.com/dexhorthy/status/2081058573556306030 and HumanLayer's own summary: "read the code, seek leverage, and break skills into workflows" https://www.humanlayer.dev/blog/humanlayer-resources
-- The quotes come from the essay and the post, not a checked video transcript.
-- These are company reports, not controlled comparisons.
 -->
 
 ---
@@ -1588,7 +1589,7 @@ About 2 minutes.
 
 [click] Two things on every level. First: you still click through it before your users do. Merging isn't releasing. The change can land behind a flag, and a person uses it before users do.
 - Second: pick the level per change, not per team. A text fix can merge itself. A migration can't, because you can't take it back. Matt Pocock asked Poteto about exactly these one-way doors. Poteto's answer: "verifiability of the domain is an important aspect", without claiming to have the answer.
-- Compare with the dial from the production part: HumanLayer tried the top level for everything and went back to reading code.
+- Compare with the dial from the review part: HumanLayer tried the top level for everything and went back to reading code.
 - Say: "The agent can merge when its evidence beats what your reading would have caught."
 - Question for the room: what would have to be true for your agent to merge this? The list of failures is most of the answer.
 - Source: https://www.youtube.com/watch?v=MN9dGgmLyso
