@@ -10,9 +10,8 @@ export const rungs = [
 ]
 
 // How the parts that climb open: the level they light, what the agent takes
-// over and what you keep. Keyed by part (lib/gates.ts). Design opens on the
-// questions that should still come to you, and Slice goes straight to its
-// first slide, so neither is here.
+// over and what you keep. Keyed by part (lib/gates.ts). Design and Slice
+// don't climb and go straight to their first slide, so neither is here.
 export interface Opener {
   level: number
   agent: string

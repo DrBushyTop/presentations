@@ -220,7 +220,7 @@ About 1 minute. This is the agenda. Keep it quick.
 [click] Three before any code: research, design, slice. Each part answers one question.
 
 [click] Two for every slice: verify and review, in a loop until the feature is done. One after merge: production.
-- Each part opens with Poteto's question for that part: why does the agent need me here? Where the agent can climb, it lights that level on the ladder. Design asks which questions should still come to you.
+- Each part opens with Poteto's question for that part: why does the agent need me here? Where the agent can climb, it lights that level on the ladder. Design and Slice don't climb; they're the control you keep, so they go straight in.
 
 [click] Who carries each part. On the left, your steering has the most leverage. Changing what gets built costs a conversation before any code exists, and a wrong decision there is paid for in every later part. But it's manual: questions, decisions, the issue.
 - To the right, the agent produces code faster than anyone can read it. So you rely more and more on checks that run without you: tests, scripts, review agents, rollout gates.
@@ -375,29 +375,11 @@ checkpoint: "13:25"
 <!--
 Design, about 7 minutes.
 
+- Say: "Where's the target? What are we building, and how does it work? Skip design and those questions don't go away. The agent makes the decisions while it builds, and they never come to you."
+- You find out after it's built, when you have to ask the agent how it works. And if you don't know, your colleague definitely doesn't.
+- I once went through a day's merged PRs and found 11 decisions the code had already made for me. Each one became a follow-up PR. One of them, from PR #364: "Owner decision (October 16 PR review, Q9)…"
 - Say: "Grill the decisions, keep the answers. Settle what the feature means before any code, and write it down."
 - Grilling is useful as soon as implementing directly would need guesses. It can be a short conversation or part of a larger design phase. A separate detailed plan isn't required.
--->
-
----
-part: Design
-class: ns opener
-clicks: 1
----
-
-# Which questions should still come to you?
-
-<QuestionSort :step="$clicks" />
-
-<!--
-About 30 seconds.
-
-- On screen: questions an agent brought me, from this talk's examples. Mixed up, the way they arrive.
-- Say: "Today they all come to me. I answer in a chat, and that's the only place the answer lives. Every agent and every colleague has to come back to me."
-
-[click] Sorted. Facts have a place you can look them up, and the agent does that itself: the message cap from research, what the code reads today. Product choices are different. They should come to me, and that's the control I keep on every level of the ladder.
-- If nobody asks, the agent decides for you. I once went through a day's merged PRs and made 11 decisions the code had already made. Each one was a follow-up PR. One of them, from PR #364: "Owner decision (October 16 PR review, Q9)…"
-- Say: "So settle them before the code, and write them down."
 -->
 
 ---
